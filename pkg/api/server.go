@@ -16,6 +16,7 @@ import (
 	"github.com/mark3labs/mcp-go/server"
 )
 
+// NewNucleiMCPServer creates a new instance of the Nuclei MCP server.
 func NewNucleiMCPServer(service scanner.ScannerServiceInterface, logger *log.Logger, tm templates.TemplateManager) *server.MCPServer {
 	mcpServer := server.NewMCPServer(
 		"nuclei-scanner",
@@ -90,6 +91,7 @@ func NewNucleiMCPServer(service scanner.ScannerServiceInterface, logger *log.Log
 	return mcpServer
 }
 
+// HandleNucleiScanTool handles the nuclei_scan tool.
 func HandleNucleiScanTool(
 	ctx context.Context,
 	request mcp.CallToolRequest,
@@ -175,6 +177,7 @@ func HandleNucleiScanTool(
 	return mcp.NewToolResultText(responseText), nil
 }
 
+// HandleBasicScanTool handles the basic_scan tool.
 func HandleBasicScanTool(
 	_ context.Context,
 	request mcp.CallToolRequest,
@@ -243,6 +246,7 @@ func HandleBasicScanTool(
 	return mcp.NewToolResultText(string(responseJSON)), nil
 }
 
+// HandleVulnerabilityResource handles the vulnerabilities resource.
 func HandleVulnerabilityResource(
 	_ context.Context,
 	_ mcp.ReadResourceRequest,
@@ -315,6 +319,7 @@ func min(x, y int) int {
 	return y
 }
 
+// HandleAddTemplate handles the add_template tool.
 func HandleAddTemplate(_ context.Context, request mcp.CallToolRequest, tm templates.TemplateManager) (*mcp.CallToolResult, error) {
 	argMap, ok := request.Params.Arguments.(map[string]any)
 	if !ok || argMap == nil {
@@ -346,6 +351,7 @@ func HandleAddTemplate(_ context.Context, request mcp.CallToolRequest, tm templa
 	return mcp.NewToolResultText(fmt.Sprintf("Template '%s' added successfully.", name)), nil
 }
 
+// HandleListTemplates handles the list_templates tool.
 func HandleListTemplates(_ context.Context, _ mcp.CallToolRequest, tm templates.TemplateManager) (*mcp.CallToolResult, error) {
 	templateFiles, err := tm.ListTemplates()
 	if err != nil {
@@ -359,6 +365,7 @@ func HandleListTemplates(_ context.Context, _ mcp.CallToolRequest, tm templates.
 	return mcp.NewToolResultText(fmt.Sprintf("Available templates:\n- %s", strings.Join(templateFiles, "\n- "))), nil
 }
 
+// HandleGetTemplate handles the get_template tool.
 func HandleGetTemplate(_ context.Context, request mcp.CallToolRequest, tm templates.TemplateManager) (*mcp.CallToolResult, error) {
 	argMap, ok := request.Params.Arguments.(map[string]any)
 	if !ok || argMap == nil {

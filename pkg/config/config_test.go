@@ -5,7 +5,6 @@ import (
 	"testing"
 	"time"
 
-	"github.com/spf13/viper"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -29,15 +28,8 @@ logging:
 	err = tmpfile.Close()
 	assert.NoError(t, err)
 
-	// Get the directory of the temporary file
-	tmpdir := os.TempDir()
-
-	// Create a new viper instance and set the config path
-	viper.AddConfigPath(tmpdir)
-	viper.SetConfigName(tmpfile.Name())
-	viper.SetConfigType("yaml")
-
-	config, err := LoadConfig(tmpdir)
+	// Load the config using the temporary file path
+	config, err := LoadConfig(tmpfile.Name())
 	assert.NoError(t, err)
 
 	assert.Equal(t, "test-server", config.Server.Name)

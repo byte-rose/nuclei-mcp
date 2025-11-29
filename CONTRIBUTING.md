@@ -17,7 +17,7 @@ If you have an idea for an enhancement, please create an issue to discuss it. Th
 We love pull requests! For a pull request to be accepted, it should:
 
 1.  **Follow the coding style**: Run `go fmt ./...` and `go vet ./...` before committing to ensure your code is well-formatted and free of common issues.
-2.  **Include tests**: If you've added code that should be tested, please add tests.
+2.  **Include tests**: If you've added code that should be tested, please add tests. We expect comprehensive test coverage for new features.
 3.  **Update documentation**: If you've changed APIs or added new configuration, update the `README.md` and any other relevant documentation.
 4.  **Be atomic**: One pull request should ideally address one issue or add one self-contained feature.
 
